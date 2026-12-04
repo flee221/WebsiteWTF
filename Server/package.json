@@ -8,6 +8,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "test:deployment": "npm run build && node --test test/deployment.test.js",
     "dev": "node --watch index.js",
     "start": "node index.js",
     "build": "bash bin/prepare-amplify.sh && node prepare-gen3.js"
