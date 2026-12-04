@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en">
   <head>
@@ -72,8 +73,30 @@
             EIUSMOD TEMPOR.
           </p>
           <!-- Description -->
+
+          <div class="Category">
+            <div class="TextBox3">Font Descriptor</div>
+          </div>
+
           <a href="#">LINK TO FONT</a>
           <!-- Link -->
+
+          <div class="DefinitionContainer">
+            <div class="Definition">
+              <div class="TextBox">Font Variants</div>
+              <p>= Definition of the first characteristic</p>
+            </div>
+
+            <div class="Definition">
+              <div class="TextBox2">Font Tags</div>
+              <p>= Definition of the second characteristic</p>
+            </div>
+
+            <div class="Definition">
+              <div class="TextBox3">Font Categories</div>
+              <p>= Definition of the second characteristic</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -85,67 +108,145 @@
 
         let fontData = JSON.parse(sessionStorage.getItem("fontData"));
         console.log("Font data:", fontData);
+
         if (fontData && fontData.found) {
           fontFamilyType = fontData.Family;
           let fontTags = fontData.Tags;
           let cssLink = fontData.Link;
           let fontCategory = fontData.Category;
+
+          let categoryContainer = document.querySelector(".TextBox3");
+          categoryContainer.textContent = fontCategory;
+
           let fontTitle = document.querySelector(".InspoCard h2");
           let fontContent = document.querySelector(".InspoCard");
+          let definitionContent = document.querySelector(
+            ".DefinitionContainer",
+          );
+
           console.log(fontTitle);
           console.log(fontFamilyType);
+
           let fontLink = document.createElement("link");
           fontLink.rel = "stylesheet";
           fontLink.href = cssLink;
+
           fontTitle.textContent =
             fontFamilyType + " // " + fontFamilyType.toUpperCase();
+
           console.log(cssLink);
+
           document.head.appendChild(fontLink);
+
           fontTitle.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           fontContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
+          definitionContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
 
           let fontVariants = fontData.Variants;
           let splitVariants = [];
 
           splitVariants = fontVariants.trim().split(";");
+
           //console.log(splitVariants);
+
           for (variant of splitVariants) {
             let smallText = document.querySelector(".SmallText");
             let newBox = document.createElement("div");
+
             newBox.classList.add("TextBox");
             newBox.textContent = variant;
 
-            let match = variant.trim().match(/^(\d+)(.*)$/);
-            console.log(match);
-            if (match[1]) {
-            }
-            if (match[2]) {
-            }
             smallText.appendChild(newBox);
-            let variantLink = cssLink + ":" + variant.trim();
-            let fontVariantLink = document.createElement("link");
-            fontVariantLink.rel = "stylesheet";
-            fontVariantLink.href = variantLink;
-            document.head.appendChild(fontVariantLink);
-            console.log(variantLink);
-            newBox.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
-            newBox.style.fontStyle = variant;
-            console.log(newBox.style.fontFamily);
+
+            let match = variant.trim().match(/^(\d+)(.*)$/);
+
+            if (match) {
+              if (match[1] && match[2]) {
+                newBox.style.fontWeight = match[1];
+
+                let variantLink = cssLink + ":" + match[2].trim();
+
+                let fontVariantLink = document.createElement("link");
+                fontVariantLink.rel = "stylesheet";
+                fontVariantLink.href = variantLink;
+
+                document.head.appendChild(fontVariantLink);
+
+                newBox.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
+                newBox.style.fontStyle = match[2].trim();
+              }
+
+              if (match[1]) {
+                newBox.style.fontWeight = match[1];
+
+                let variantLink = cssLink + ":" + variant.trim();
+
+                let fontVariantLink = document.createElement("link");
+                fontVariantLink.rel = "stylesheet";
+                fontVariantLink.href = variantLink;
+
+                document.head.appendChild(fontVariantLink);
+
+                newBox.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
+                newBox.style.fontStyle = variant;
+              }
+            } else {
+              let variantLink = cssLink + ":" + variant.trim();
+
+              let fontVariantLink = document.createElement("link");
+              fontVariantLink.rel = "stylesheet";
+              fontVariantLink.href = variantLink;
+
+              document.head.appendChild(fontVariantLink);
+
+              newBox.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
+              newBox.style.fontStyle = variant;
+            }
           }
+
+          let fontCapitalised = String(fontFamilyType)
+            .split(" ")
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(" ");
+
+          console.log(fontCapitalised);
+
+          let googleFontLink = document.querySelector(".InspoCard a");
+
+          googleFontLink.href =
+            "https://fonts.google.com/specimen/" + fontCapitalised;
+
+          googleFontLink.textContent = "LINK TO FONT";
+
+          let fontTag = fontTags.split("/").pop();
+
+          let smallText2 = document.querySelector(".SmallText2");
+
+          let newBoxTag = document.createElement("div");
+          newBoxTag.classList.add("TextBox2");
+          newBoxTag.textContent = fontTag;
+
+          smallText2.appendChild(newBoxTag);
+
+          console.log(fontTag);
         } else {
           fontFamilyType = "Courier";
         }
 
         let inspoCard = document.getElementsByClassName("InspoCard");
         console.log(inspoCard[0]);
+
         let inspoCardStyle = inspoCard[0].style;
         inspoCardStyle.fontFamily = fontFamilyType;
+
         console.log(inspoCardStyle);
 
         let titleNav = document.getElementsByClassName("Title");
         console.log(titleNav[0]);
+
         let titleStyle = titleNav[0].style;
         titleStyle.fontFamily = fontFamilyType;
+
         // console.log(
         //   `"font" = '${inspoCard.style.getPropertyValue("font-family")}'`,
         // );
@@ -160,11 +261,15 @@
 
     <script>
       let array = ["#dbdbd7", "#AAA396"];
+
       document.getElementsByClassName("MAIN")[0].style.backgroundColor =
         array[1];
+
       document.getElementsByClassName("HEADER")[0].style.backgroundColor =
         array[0];
+
       document.getElementsByClassName("HEADER")[0].style.Color = array[1];
     </script>
   </body>
 </html>
+```
