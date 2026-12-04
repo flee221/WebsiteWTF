@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WTF</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .BOTTOMPATTERN {
+        background-image: url(/images/paper.jpg);
+        background-size: 500px;
+        background-position: calc(50% + 250px) top;
+      }
+      .HEADER {
+        background-image: url(/images/paper.jpg);
+
+        background-size: 500px;
+        background-position: calc(50% + 250px) top;
+      }
+      .MAIN {
+        background-image: url(/images/paper2.png);
+
+        background-size: 500px;
+        background-position: calc(50% + 250px) top;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="HEADER">
+      <img class="LOGOIMAGE" src="/images/Dotted3.png" alt="headerimg" />
+      <ul class="navigation">
+        <p>|</p>
+        <li><a href="/home.html">Home</a></li>
+        <p>|</p>
+        <li><a href="/About.html">Example</a></li>
+        <p>|</p>
+        <li><a href="/Inspo.html">Inspo</a></li>
+        <p>|</p>
+      </ul>
+    </div>
+
+    <div class="MAIN">
+      <div class="Information">
+        <div class="TitleContainer">
+          <h1>WHAT THE FONT?</h1>
+        </div>
+
+        <div class="SearchBar">
+          <div class="SearchInputShadow">
+            <input
+              type="text"
+              id="FontSearch"
+              placeholder="Enter a font name..."
+            />
+          </div>
+
+          <button onclick="SearchFont()">SEARCH</button>
+        </div>
+        <div class="InfoContainer">
+          <div class="TapeInformation">
+            <p>blah blah</p>
+          </div>
+          <div class="TapeInformation">
+            <p>blah blah</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="BOTTOMPATTERN">
+      <a href="Inspo.html">See Inspo..</a>
+    </div>
+
+    <script>
+      sessionStorage.clear();
+      let array = ["#ced46a;", "#dbdbd7"];
+
+      document.getElementsByClassName("Information")[0].style.color = array[0];
+      document.getElementsByClassName("MAIN")[0].style.backgroundColor =
+        array[1];
+      document.getElementsByClassName("HEADER")[0].style.backgroundColor =
+        array[0];
+      document.getElementsByClassName("HEADER")[0].style.Color = array[1];
+      document.getElementsByClassName(
+        "BOTTOMPATTERN",
+      )[0].style.backgroundColor = array[0];
+
+      const builtInFonts = [
+        "Arial",
+        "Georgia",
+        "Comic Sans MS",
+        "Trebuchet MS",
+        "Courier New",
+        "Impact",
+        "Times New Roman",
+        "Verdana",
+        "Lucida Console",
+        "Palatino",
+      ];
+      //all fonts available in CSS
+      let fontCount = 0;
+      const titleHeader = document.querySelector(".TitleContainer h1");
+      //selecting specific CSS block
+
+      function fontChange() {
+        titleHeader.style.fontFamily = builtInFonts[fontCount];
+        fontCount++;
+        //assigning fontfamily style
+        if (fontCount >= builtInFonts.length) {
+          fontCount = 0;
+        }
+        //resetting to beginning of font array when last font is displayed
+      }
+      setInterval(fontChange, 500);
+      fontChange();
+
+      async function SearchFont() {
+        let input = document.getElementById("FontSearch").value;
+
+        // Send input to backend
+        const response = await fetch("/searchFont", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            font: input,
+          }),
+        });
+
+        // Receive response from backend
+        const data = await response.json();
+        console.log("Backend response:", data);
+        /* Variable to store user iput from search bar*/
+        console.log(input);
+
+        //Store the response in web
+        sessionStorage.setItem("fontData", JSON.stringify(data));
+        window.location.href = "/About.html";
+      }
+    </script>
+  </body>
+</html>

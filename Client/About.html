@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .MAIN {
+        background-image: url(/images/paper.jpg);
+        background-size: 500px;
+        background-position: calc(50% + 250px) top;
+      }
+      .HEADER {
+        background-image: url(/images/paper2.png);
+        background-size: 500px;
+        background-position: calc(50% + 250px) top;
+      }
+      .BOTTOMPATTERN {
+        background-image: url(/images/paper2.png);
+        background-size: 500px;
+        background-position: calc(50% + 250px) top;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="HEADER">
+      <img class="LOGOIMAGE" src="/images/Dotted3.png" alt="headerimg" />
+      <ul class="navigation">
+        <h1 class="Title">What the Font!</h1>
+        <p>|</p>
+        <li><a href="/home.html">Home</a></li>
+        <p>|</p>
+        <li><a href="/About.html">Example</a></li>
+        <p>|</p>
+        <li><a href="/Inspo.html">Inspo</a></li>
+        <p>|</p>
+      </ul>
+    </div>
+
+    <div class="MAIN">
+      <div class="InspoLayout">
+        <!-- LEFT SIDE -->
+        <div class="InspoImages">
+          <div class="MainImage">
+            <img class="LOGOIMAGE" src="/images/Stock.jpg" />
+          </div>
+          <!-- Example image displayed -->
+
+          <div class="SmallText">
+            <!-- All Font tags -->
+          </div>
+          <div class="SmallText2">
+            <!-- All Font tags -->
+            <div class="TextBox2">descriptors</div>
+            <div class="TextBox2">descriptors</div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="InspoCard">
+          <h2>FONT NAME</h2>
+          <!-- Title -->
+          <p>
+            FONT DESCRIPTION + CLIENT TEXT LOREM IPSUM DOLOR SIT AMET,
+            CONSECTETUR ADIPISCING ELIT. SED DO EIUSMOD TEMPOR INCIDIDUNT UT
+            LABORE ET DOLORE MAGNA ALIQUA.
+          </p>
+
+          <p>
+            LOREM IPSUM DOLOR SIT AMET, CONSECTETUR ADIPISCING ELIT, SED DO
+            EIUSMOD TEMPOR.
+          </p>
+          <!-- Description -->
+          <a href="#">LINK TO FONT</a>
+          <!-- Link -->
+        </div>
+      </div>
+
+      <script>
+        let textCount = 4;
+
+        console.log(sessionStorage);
+        let fontFamilyType;
+
+        let fontData = JSON.parse(sessionStorage.getItem("fontData"));
+        console.log("Font data:", fontData);
+        if (fontData && fontData.found) {
+          fontFamilyType = fontData.Family;
+          let fontTags = fontData.Tags;
+          let cssLink = fontData.Link;
+          let fontCategory = fontData.Category;
+          let fontTitle = document.querySelector(".InspoCard h2");
+          let fontContent = document.querySelector(".InspoCard");
+          console.log(fontTitle);
+          console.log(fontFamilyType);
+          let fontLink = document.createElement("link");
+          fontLink.rel = "stylesheet";
+          fontLink.href = cssLink;
+          fontTitle.textContent =
+            fontFamilyType + " // " + fontFamilyType.toUpperCase();
+          console.log(cssLink);
+          document.head.appendChild(fontLink);
+          fontTitle.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
+          fontContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
+
+          let fontVariants = fontData.Variants;
+          let splitVariants = [];
+
+          splitVariants = fontVariants.trim().split(";");
+          //console.log(splitVariants);
+          for (variant of splitVariants) {
+            let smallText = document.querySelector(".SmallText");
+            let newBox = document.createElement("div");
+            newBox.classList.add("TextBox");
+            newBox.textContent = variant;
+
+            let match = variant.trim().match(/^(\d+)(.*)$/);
+            console.log(match);
+            if (match[1]) {
+            }
+            if (match[2]) {
+            }
+            smallText.appendChild(newBox);
+            let variantLink = cssLink + ":" + variant.trim();
+            let fontVariantLink = document.createElement("link");
+            fontVariantLink.rel = "stylesheet";
+            fontVariantLink.href = variantLink;
+            document.head.appendChild(fontVariantLink);
+            console.log(variantLink);
+            newBox.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
+            newBox.style.fontStyle = variant;
+            console.log(newBox.style.fontFamily);
+          }
+        } else {
+          fontFamilyType = "Courier";
+        }
+
+        let inspoCard = document.getElementsByClassName("InspoCard");
+        console.log(inspoCard[0]);
+        let inspoCardStyle = inspoCard[0].style;
+        inspoCardStyle.fontFamily = fontFamilyType;
+        console.log(inspoCardStyle);
+
+        let titleNav = document.getElementsByClassName("Title");
+        console.log(titleNav[0]);
+        let titleStyle = titleNav[0].style;
+        titleStyle.fontFamily = fontFamilyType;
+        // console.log(
+        //   `"font" = '${inspoCard.style.getPropertyValue("font-family")}'`,
+        // );
+
+        // log(`"color" = '${elementStyle.getPropertyValue("color")}'`);
+      </script>
+    </div>
+
+    <div class="BOTTOMPATTERN">
+      <a href="Inspo.html">See Inspo..</a>
+    </div>
+
+    <script>
+      let array = ["#dbdbd7", "#AAA396"];
+      document.getElementsByClassName("MAIN")[0].style.backgroundColor =
+        array[1];
+      document.getElementsByClassName("HEADER")[0].style.backgroundColor =
+        array[0];
+      document.getElementsByClassName("HEADER")[0].style.Color = array[1];
+    </script>
+  </body>
+</html>

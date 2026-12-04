@@ -1,0 +1,469 @@
+* {
+  margin: 0px;
+  box-sizing: border-box;
+  padding: 0;
+}
+body {
+  background-color: #aaa396;
+}
+
+.HEADER {
+  position: sticky;
+  z-index: 1000;
+  top: 0;
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Courier New", Courier, monospace;
+}
+.HEADER2 {
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Courier New", Courier, monospace;
+  border-bottom: 2px solid #07553b;
+}
+.navigation a:link,
+.navigation a:visited {
+  color: #ce6e36;
+  text-decoration: none;
+}
+.Title {
+  display: inline-block;
+  font-size: 22px;
+  color: #ce6e36;
+}
+
+li {
+  display: inline;
+}
+ul {
+  list-style-type: none;
+  overflow: hidden;
+}
+a {
+  text-decoration: none;
+}
+.LOGOIMAGE {
+  width: 70px;
+}
+p {
+  padding: 20px;
+  display: inline;
+  color: #ce6e36;
+}
+.MAIN {
+  display: flex;
+  min-height: calc(100vh - 200px);
+  height: auto;
+  justify-content: center;
+  border-bottom: 2px solid #dadfbd;
+}
+/* SEARCH SECTION */
+
+.Information {
+  padding-top: 200px;
+  height: 300px;
+  width: 100%;
+  font-size: 25px;
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  color: #ce6e36;
+}
+
+.TitleContainer {
+  width: 100%;
+  height: 100px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.TitleContainer h1 {
+  transition: font-family 0.3s ease;
+  white-space: nowrap;
+  font-size: 60px;
+}
+/* Search Bar */
+
+.SearchBar {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  gap: 10px;
+}
+
+/* INPUT  */
+
+.SearchBar input {
+  width: 400px;
+  height: 45px;
+  padding: 10px;
+  padding-left: 22px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 15px;
+  background-color: #f8f8f8;
+  color: #ce6e36;
+  outline: none;
+  border: none;
+
+  clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%, 0 30px);
+  /*top left, top right (-fold size), diagonal cut, bottom right, bottom left*/
+  transition: clip-path 0.5s ease;
+}
+
+.SearchBar input:hover {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0);
+  /* drawing back "missing" triangle on hover*/
+}
+
+.SearchInputShadow {
+  position: relative;
+  width: 400px;
+  filter: drop-shadow(4px 2px 5px rgba(94, 94, 94, 0.5));
+  /*Drawing shadow on div wrapping input to place shadow onto clipped sections*/
+}
+
+.SearchInputShadow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #c9c9c9, #f1f1f1);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  /*top right triangle */
+  /*Drawing folded corner + creating varying shadows and gradients to mimic 3D fold*/
+  pointer-events: none;
+  transition: opacity 0.3s ease 0.28s;
+  /*transiton period longer for folding back to line up with clip-path transition*/
+  /*+transition delay to line up with fold animation*/
+}
+
+.SearchInputShadow:hover::after {
+  opacity: 0;
+  transition: opacity 0s ease;
+  /*transition period shorter for unfolding so triangle is removed quickly*/
+}
+
+.SearchBar input::placeholder {
+  color: #ce6e36;
+}
+
+/* BUTTON */
+
+.SearchBar button {
+  padding: 10px 20px;
+  background-color: #f8f8f8;
+  color: #ce6e36;
+  border: none;
+  filter: drop-shadow(4px 2px 5px rgba(94, 94, 94, 0.5));
+  font-family: "Courier New", Courier, monospace;
+  cursor: pointer;
+  /*changing curser to indicate the button*/
+}
+
+.SearchBar button:hover {
+  background-color: #ce6e36;
+  color: #f8f8f8;
+}
+
+.InfoContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.TapeInformation {
+  position: relative;
+  width: 220px;
+  height: 70px;
+  background-color: #dbdbd7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ce6e36;
+  font-size: 22px;
+  border-image-source: url(/images/paperedge3.png);
+  border-image-width: 20px;
+  border-image-slice: 80;
+  border-image-outset: 20px;
+  font-size: 15px;
+  filter: drop-shadow(4px 2px 3px rgba(94, 94, 94, 0.5));
+}
+
+.Information2 {
+  margin-top: 20px;
+  height: 300px;
+
+  font-size: 15px;
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+}
+.Details {
+  font-size: x-large;
+  color: rgb(76, 102, 76);
+}
+.BOTTOMPATTERN {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  border-bottom: 2px solid #ce6e36;
+}
+.BOTTOMPATTERN > a:link,
+a:visited {
+  margin: 50px;
+  height: 20px;
+  width: 250px;
+  background-color: #ce6e36;
+  color: #f8f8f8;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 15px;
+  border: 0px solid transparent;
+  border-image-source: url(/images/orangepaperedge.png);
+  border-image-width: 40px;
+  border-image-slice: 80;
+  border-image-outset: 40px;
+}
+.BOTTOMPATTERN > a:hover,
+a:active {
+  background-color: #ffffff;
+  color: #ce6e36;
+  border-image-source: url(/images/paperedge2.png);
+}
+.FOOTER {
+  border-top: 2px solid #07553b;
+  height: 100px;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  font-family: "Courier New", Courier, monospace;
+}
+.FOOTER > div {
+  text-align: center;
+  line-height: 20px;
+  margin-bottom: 10px;
+}
+.FooterHeading {
+  margin: 10px;
+  font-size: 20px;
+  text-align: center;
+}
+.Gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin: 20px;
+  padding: 20px;
+  border: 2px dotted #07553b;
+  justify-items: center;
+}
+.Gallery > img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border: 2px solid #07553b;
+  box-shadow: 5px 5px 3px #117554;
+}
+
+/* MAIN LAYOUT */
+
+.InspoLayout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+  max-width: 900px;
+  margin: auto auto;
+  font-family: "Courier New", Courier, monospace;
+}
+
+/* LEFT SIDE */
+
+.InspoImages {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* MAIN IMAGE BOX */
+
+.MainImage {
+  width: 100%;
+  height: 230px;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ce6e36;
+  font-size: 22px;
+  border-image-source: url(/images/paperedge2.png);
+  border-image-width: 20px;
+  border-image-slice: 80;
+  border-image-outset: 20px;
+  filter: drop-shadow(4px 2px 3px rgba(94, 94, 94, 0.5));
+}
+
+/* FOUR TEXT BOXES */
+
+.SmallText {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  width: 100%;
+  margin-top: 100px;
+}
+.SmallText2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  width: 100%;
+  margin-top: 20px;
+}
+/* Adding flexibility of a grid so that a varying number of font tags can be used*/
+.TextBox {
+  min-height: 42px;
+  padding: 10px;
+  background-color: rgba(206, 193, 168, 0.8);
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+  color: #ce6e36;
+  text-align: center;
+  border-right: 3px dotted rgba(156, 146, 127, 0.3);
+  border-left: 3px dotted rgba(156, 146, 127, 0.3);
+}
+.TextBox2 {
+  min-height: 42px;
+  padding: 10px;
+  background-color: #ce6e36;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+  color: #f8f8f8;
+  text-align: center;
+}
+
+/* RIGHT INFORMATION CARD */
+
+.InspoCard {
+  width: 60%;
+  min-height: 500px;
+  padding: 25px;
+  background-color: #dbdbd7;
+  /*box-shadow: -10px 3px 15px #888888;*/
+  display: flex;
+  flex-direction: column;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  border: 0px solid transparent;
+  border-image-source: url(/images/paperedge3.png);
+  border-image-width: 40px;
+  border-image-slice: 80;
+  border-image-outset: 40px;
+  filter: drop-shadow(4px 2px 3px rgba(94, 94, 94, 0.5));
+}
+
+/* TITLE */
+
+.InspoCard h2 {
+  font-size: 30px;
+  color: #ce6e36;
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+
+/* DESCRIPTION */
+
+.InspoCard p {
+  display: block;
+  padding: 5px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ce6e36;
+}
+
+/* FONT LINK */
+
+.InspoCard a {
+  margin-top: 35px;
+  color: #ce6e36;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.InspoCard a:hover {
+  text-decoration: underline;
+}
+
+/* MASKING TAPE POSITIONING */
+
+.MainImage,
+.InspoCard {
+  position: relative;
+}
+
+/* LEFT TAPE */
+
+.InspoCard::before {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 22px;
+  background-color: rgba(206, 193, 168, 0.8);
+  top: -10px;
+  left: -15px;
+  transform: rotate(-15deg);
+  z-index: 2;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2);
+  border-right: 2px dotted rgba(156, 146, 127, 0.3);
+  border-left: 2px dotted rgba(156, 146, 127, 0.3);
+}
+
+/* RIGHT TAPE */
+
+.InspoCard::after {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 22px;
+  background-color: rgba(206, 193, 168, 0.8);
+  bottom: -10px;
+  right: -15px;
+  transform: rotate(-15deg);
+  z-index: 2;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2);
+  border-right: 2px dotted rgba(156, 146, 127, 0.3);
+  border-left: 2px dotted rgba(156, 146, 127, 0.3);
+}
+
+/* TOP TAPE */
+.MainImage::before,
+.TapeInformation::before {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 22px;
+  top: -11px;
+  background-color: rgba(206, 193, 168, 0.9);
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2);
+  border-right: 2px dotted rgba(156, 146, 127, 0.3);
+  border-left: 2px dotted rgba(156, 146, 127, 0.3);
+}

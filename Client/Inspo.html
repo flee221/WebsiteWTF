@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .BOTTOMPATTERN {
+        background-image: url(/images/paper2.png);
+        background-size: 500px;
+        background-position: calc(50% + 250px) top;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="HEADER2">
+      <img class="LOGOIMAGE" src="/images/Dotted3.png" alt="headerimg" />
+      <ul class="navigation">
+        <h1 class="Title">What the Font!</h1>
+        <p>|</p>
+        <li><a href="/home.html">Home</a></li>
+        <p>|</p>
+        <li><a href="/About.html">Example</a></li>
+        <p>|</p>
+        <li><a href="/Inspo.html">Inspo</a></li>
+        <p>|</p>
+      </ul>
+    </div>
+
+    <div class="Gallery">
+      <!-- FLEXIBLE GRID FOR INSPO IMAGES -->
+      <img src="/images/Stock.jpg" />
+      <img src="/images/Stock.jpg" />
+      <img src="/images/Stock.jpg" />
+      <img src="/images/Stock.jpg" />
+      <img src="/images/Stock.jpg" />
+      <img src="/images/Stock.jpg" />
+      <img src="/images/Stock.jpg" />
+    </div>
+
+    <div class="BOTTOMPATTERN">
+      <a href="/home.html">Search here...</a>
+    </div>
+
+    <script>
+      let array = ["#dbdbd7", "#CECIA8"];
+
+      document.getElementsByClassName("HEADER2")[0].style.backgroundColor =
+        array[0];
+      document.getElementsByClassName("HEADER2")[0].style.Color = array[1];
+      document.getElementsByClassName("Gallery")[0].style.backgroundColor =
+        array[0];
+      document.getElementsByClassName(
+        "BOTTOMPATTERN",
+      )[0].style.backgroundColor = array[0];
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+
+#!/usr/bin/env bash
+set -euo pipefail
+ 
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$PROJECT_ROOT"
+ 
+OUTPUT_DIR=".amplify-hosting"
+COMPUTE_DIR="$OUTPUT_DIR/compute/default"
+STATIC_DIR="$OUTPUT_DIR/static"
+ 
+rm -rf "$OUTPUT_DIR"
+ 
+mkdir -p "$COMPUTE_DIR" "$STATIC_DIR"
+ 
+# Copy the Express application
+cp index.js "$COMPUTE_DIR/index.js"
+cp package.json "$COMPUTE_DIR/package.json"
+mkdir -p "$COMPUTE_DIR/data"
+cp -R data/. "$COMPUTE_DIR/data/"
+cp -R ../Client "$COMPUTE_DIR/../Client"
+ 
+# Copy static assets
+cp -R ../Client/. "$STATIC_DIR/"
+ 
+# Copy application dependencies already installed by npm ci
+cp -R node_modules "$COMPUTE_DIR/node_modules"
+ 
+# Copy deployment manifest
+cp deploy-manifest.json "$OUTPUT_DIR/deploy-manifest.json"
