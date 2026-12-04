@@ -11,45 +11,27 @@ const port = 3000;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// async function to call function with access to API
-async function getFonts() {
-  const response = await fetch("http://localhost:3000/api/fonts", {
-    //changle from just using /api/fonts as the URL to the entire localhosthttps
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(),
-  });
-
-  const data = await response.json();
-  //console.log(data);
-}
-
-const csvPath = path.join(__dirname, "data", "fonts2.csv");
-if (!fs.existsSync(csvPath)) {
-  getFonts();
-}
-//call function to get 10 fonts from google API
+const csvPath = process.env.FONT_DATA_PATH || path.join(__dirname, "data", "fonts2.csv");
+const defaultCsvPath = path.join(__dirname, "data", "fonts-default.csv");
+const bundledClientPath = path.join(__dirname, "Client");
+const clientPath = fs.existsSync(bundledClientPath)
+  ? bundledClientPath
+  : path.join(__dirname, "../Client");
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "../Client")));
+app.use(express.static(clientPath));
 //allowing path to html files
 
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "../Client/home.html"));
+  res.sendFile("home.html", { root: clientPath });
 });
 //Loads home.html upon startup
 
 let dataHeaders = [];
 let fonts = [];
 
-// Read file with callback
-fs.readFile("data/fonts2.csv", "utf8", (err, data) => {
-  if (err) {
-    console.error("Error reading file:", err);
-    return;
-  }
+{
+  const data = fs.readFileSync(fs.existsSync(csvPath) ? csvPath : defaultCsvPath, "utf8");
   //RAW CSV WRITING
   console.log("File content:", data);
   let table = data.split("\n");
@@ -69,7 +51,7 @@ fs.readFile("data/fonts2.csv", "utf8", (err, data) => {
   //PARSED CSV WRITING
   console.log(dataHeaders);
   console.log(fonts);
-});
+}
 
 app.post("/searchFont", (req, res) => {
   // Extract the variable sent from frontend
@@ -162,7 +144,7 @@ app.post("/api/fonts", async (req, res) => {
       .join("\n");
     //map iterates through each font and creates a new array with the desired information
     await fs.promises.writeFile(
-      path.join(__dirname, "data", "fonts2.csv"),
+      csvPath,
       csvToWrite,
       "utf8",
     );

@@ -15,10 +15,11 @@ mkdir -p "$COMPUTE_DIR" "$STATIC_DIR"
  
 # Copy the Express application
 cp index.js "$COMPUTE_DIR/index.js"
+cp amplify-entry.js "$COMPUTE_DIR/amplify-entry.js"
 cp package.json "$COMPUTE_DIR/package.json"
 mkdir -p "$COMPUTE_DIR/data"
-cp -R data/. "$COMPUTE_DIR/data/"
-cp -R ../Client "$COMPUTE_DIR/../Client"
+cp data/fonts-default.csv "$COMPUTE_DIR/data/fonts-default.csv"
+cp -R ../Client "$COMPUTE_DIR/Client"
  
 # Copy static assets
 cp -R ../Client/. "$STATIC_DIR/"
