@@ -1,10 +1,14 @@
 # Amplify deployment
 
-Amplify reads the repository-root `amplify.yml`. Configure the app as a
-monorepo with `AMPLIFY_MONOREPO_APP_ROOT` set to `Server`, matching the
-build specification. The app must use the `WEB_COMPUTE` platform for its
-Express server; a static `WEB` deployment cannot run it. Commit the root
-build specification before redeploying.
+For Amplify Gen 3, configure the Git source with `Server` as the app root,
+`npm ci` as the install command, `npm run build` as the build command, and
+`dist` as the output directory. The build needs the full repository checkout
+because it packages the sibling `Client` directory. It uses the AWS Node.js
+adapter to build a server artifact, not a static site.
+
+For Amplify Hosting, the repository-root `amplify.yml` configures the app as
+a monorepo. Set `AMPLIFY_MONOREPO_APP_ROOT` to `Server` and use the
+`WEB_COMPUTE` platform.
 
 The generated `fonts2.csv` is ignored and is not required for deployment.
 

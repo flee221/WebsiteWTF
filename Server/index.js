@@ -6,12 +6,17 @@ import * as dotenv from "dotenv";
 dotenv.config();
 
 const app = express();
-const port = 3000;
+const port = Number(process.env.PORT ?? 3000);
+const host = process.env.HOST || undefined;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const csvPath = process.env.FONT_DATA_PATH || path.join(__dirname, "data", "fonts2.csv");
+const csvPath = process.env.FONT_DATA_PATH || (
+  process.env.AWS_LAMBDA_HTTP_ENDPOINT
+    ? "/tmp/wtf-fonts2.csv"
+    : path.join(__dirname, "data", "fonts2.csv")
+);
 const defaultCsvPath = path.join(__dirname, "data", "fonts-default.csv");
 const bundledClientPath = path.join(__dirname, "Client");
 const clientPath = fs.existsSync(bundledClientPath)
@@ -168,7 +173,7 @@ app.post("/api/fonts", async (req, res) => {
   }
 });
 
-app.listen(port, () => {
+app.listen(port, host, () => {
   console.log(`server is running at http://localhost:${port}`);
 });
 

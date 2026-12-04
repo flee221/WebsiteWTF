@@ -10,12 +10,15 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node --watch index.js",
     "start": "node index.js",
-    "build": "bash bin/prepare-amplify.sh"
+    "build": "bash bin/prepare-amplify.sh && node prepare-gen3.js"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "fs": "^0.0.1-security",
     "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "@aws-amplifygen3/adapter-nodejs": "1.0.0"
   }
 }
