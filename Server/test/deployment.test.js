@@ -17,6 +17,7 @@ test("Gen 3 artifact serves the application on the platform endpoint", { timeout
   assert.equal(manifest.compute.default.directory, "compute/default");
   assert.equal(manifest.routes[0].target.computeName, "default");
 
+  // Reserve an available port to simulate the address supplied by the Gen 3 runtime.
   const probe = createServer();
   probe.listen(0, "127.0.0.1");
   await once(probe, "listening");

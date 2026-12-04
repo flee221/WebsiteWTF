@@ -2,6 +2,7 @@ version: 1
 applications:
   - appRoot: Server
     frontend:
+      # Build from the repository root so the server can package the sibling Client directory.
       buildPath: /
       phases:
         preBuild:

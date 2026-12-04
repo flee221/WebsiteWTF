@@ -6,18 +6,21 @@ import * as dotenv from "dotenv";
 dotenv.config();
 
 const app = express();
+// The Gen 3 adapter supplies the listen address; local and Hosting runs default to port 3000.
 const port = Number(process.env.PORT ?? 3000);
 const host = process.env.HOST || undefined;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Amplify compute can write only to temporary storage; local runs keep generated data in data/.
 const csvPath = process.env.FONT_DATA_PATH || (
   process.env.AWS_LAMBDA_HTTP_ENDPOINT
     ? "/tmp/wtf-fonts2.csv"
     : path.join(__dirname, "data", "fonts2.csv")
 );
 const defaultCsvPath = path.join(__dirname, "data", "fonts-default.csv");
+// Deployment bundles the client inside the compute directory; locally it is a sibling of Server.
 const bundledClientPath = path.join(__dirname, "Client");
 const clientPath = fs.existsSync(bundledClientPath)
   ? bundledClientPath
@@ -36,6 +39,7 @@ let dataHeaders = [];
 let fonts = [];
 
 {
+  // Load before listening so search requests can use the bundled seed on a fresh instance.
   const data = fs.readFileSync(fs.existsSync(csvPath) ? csvPath : defaultCsvPath, "utf8");
   //RAW CSV WRITING
   console.log("File content:", data);
