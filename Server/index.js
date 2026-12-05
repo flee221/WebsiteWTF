@@ -14,11 +14,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Amplify compute can write only to temporary storage; local runs keep generated data in data/.
-const csvPath = process.env.FONT_DATA_PATH || (
-  process.env.AWS_LAMBDA_HTTP_ENDPOINT
+const csvPath =
+  process.env.FONT_DATA_PATH ||
+  (process.env.AWS_LAMBDA_HTTP_ENDPOINT
     ? "/tmp/wtf-fonts2.csv"
-    : path.join(__dirname, "data", "fonts2.csv")
-);
+    : path.join(__dirname, "data", "fonts2.csv"));
 const defaultCsvPath = path.join(__dirname, "data", "fonts-default.csv");
 // Deployment bundles the client inside the compute directory; locally it is a sibling of Server.
 const bundledClientPath = path.join(__dirname, "Client");
@@ -40,7 +40,10 @@ let fonts = [];
 
 {
   // Load before listening so search requests can use the bundled seed on a fresh instance.
-  const data = fs.readFileSync(fs.existsSync(csvPath) ? csvPath : defaultCsvPath, "utf8");
+  const data = fs.readFileSync(
+    fs.existsSync(csvPath) ? csvPath : defaultCsvPath,
+    "utf8",
+  );
   //RAW CSV WRITING
   console.log("File content:", data);
   let table = data.split("\n");
@@ -152,11 +155,7 @@ app.post("/api/fonts", async (req, res) => {
       )
       .join("\n");
     //map iterates through each font and creates a new array with the desired information
-    await fs.promises.writeFile(
-      csvPath,
-      csvToWrite,
-      "utf8",
-    );
+    await fs.promises.writeFile(csvPath, csvToWrite, "utf8");
 
     console.log(csvToWrite);
     res.json({
