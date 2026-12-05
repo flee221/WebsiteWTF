@@ -109,9 +109,10 @@
 
         if (fontData && fontData.found) {
           let fontFamilyType = fontData.Family;
+          let fontCategory = fontData.Category;
+          let fontVariants = fontData.Variants;
           let fontTags = fontData.Tags;
           let cssLink = fontData.Link;
-          let fontCategory = fontData.Category;
 
           let categoryContainer = document.querySelector(".TextBox3");
           categoryContainer.textContent = fontCategory;
@@ -140,7 +141,6 @@
           fontContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           definitionContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
 
-          let fontVariants = fontData.Variants;
           let splitVariants = [];
 
           splitVariants = fontVariants.trim().split(";");
