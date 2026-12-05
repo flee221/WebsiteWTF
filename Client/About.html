@@ -103,13 +103,12 @@
         let textCount = 4;
 
         console.log(sessionStorage);
-        let fontFamilyType;
 
         let fontData = JSON.parse(sessionStorage.getItem("fontData"));
         console.log("Font data:", fontData);
 
         if (fontData && fontData.found) {
-          fontFamilyType = fontData.Family;
+          let fontFamilyType = fontData.Family;
           let fontTags = fontData.Tags;
           let cssLink = fontData.Link;
           let fontCategory = fontData.Category;
