@@ -195,8 +195,8 @@ p {
 
 .TapeInformation {
   position: relative;
-  width: 220px;
-  height: 70px;
+  width: 430px;
+  height: 25px;
   background-color: #dbdbd7;
   display: flex;
   justify-content: center;
@@ -207,8 +207,9 @@ p {
   border-image-width: 20px;
   border-image-slice: 80;
   border-image-outset: 20px;
-  font-size: 15px;
+  font-size: 30px;
   filter: drop-shadow(4px 2px 3px rgba(94, 94, 94, 0.5));
+  font-family: Brush Script MT;
 }
 
 .Information2 {
@@ -430,7 +431,7 @@ a:active {
 .InspoCard p {
   display: block;
   padding: 5px 0;
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.5;
   color: #ce6e36;
 }
@@ -492,8 +493,7 @@ a:active {
 }
 
 /* TOP TAPE */
-.MainImage::before,
-.TapeInformation::before {
+.MainImage::before {
   content: "";
   position: absolute;
   width: 65px;

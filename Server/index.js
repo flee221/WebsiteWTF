@@ -87,6 +87,7 @@ app.post("/searchFont", (req, res) => {
       Variants: fontSearch[2],
       Tags: fontSearch[3],
       Link: fontSearch[4],
+      Description: fontSearch[5],
     });
   } else {
     console.log("Font not found");

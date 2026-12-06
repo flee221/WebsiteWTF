@@ -56,7 +56,7 @@
         <!-- LEFT SIDE -->
         <div class="InspoImages">
           <div class="MainImage">
-            <img class="LOGOIMAGE" src="/images/Stock.jpg" />
+            <img class="LOGOIMAGE" src="data:image/png;base64," />
           </div>
           <!-- Example image displayed -->
 
@@ -72,16 +72,8 @@
         <div class="InspoCard">
           <h2>FONT NAME</h2>
           <!-- Title -->
-          <p>
-            FONT DESCRIPTION + CLIENT TEXT LOREM IPSUM DOLOR SIT AMET,
-            CONSECTETUR ADIPISCING ELIT. SED DO EIUSMOD TEMPOR INCIDIDUNT UT
-            LABORE ET DOLORE MAGNA ALIQUA.
-          </p>
+          <p>FONT DESCRIPTION + CLIENT TEXT</p>
 
-          <p>
-            LOREM IPSUM DOLOR SIT AMET, CONSECTETUR ADIPISCING ELIT, SED DO
-            EIUSMOD TEMPOR.
-          </p>
           <!-- Description -->
 
           <div class="Category">
@@ -147,11 +139,13 @@
           let fontVariants = fontData.Variants;
           let fontTags = fontData.Tags;
           let cssLink = fontData.Link;
+          let fontDescription = fontData.Description;
 
           let categoryContainer = document.querySelector(".TextBox3");
           categoryContainer.textContent = fontCategory;
 
           let fontTitle = document.querySelector(".InspoCard h2");
+          let descriptionp = document.querySelector(".InspoCard p");
           let mainTitle = document.querySelector(".Title");
           let fontContent = document.querySelector(".InspoCard");
           let definitionContent = document.querySelector(
@@ -171,7 +165,8 @@
           console.log(cssLink);
 
           document.head.appendChild(fontLink);
-
+          descriptionp.textContent = fontDescription;
+          descriptionp.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           fontTitle.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           fontContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           definitionContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
