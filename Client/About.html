@@ -40,6 +40,19 @@
 
     <div class="MAIN">
       <div class="InspoLayout">
+        <div class="fontSearchContainer">
+          <div class="SearchBar">
+            <div class="SearchInputShadow">
+              <input
+                type="text"
+                id="FontSearch"
+                placeholder="Enter a font name..."
+              />
+            </div>
+
+            <button onclick="SearchFont()">SEARCH</button>
+          </div>
+        </div>
         <!-- LEFT SIDE -->
         <div class="InspoImages">
           <div class="MainImage">
@@ -52,8 +65,6 @@
           </div>
           <div class="SmallText2">
             <!-- All Font tags -->
-            <div class="TextBox2">descriptors</div>
-            <div class="TextBox2">descriptors</div>
           </div>
         </div>
 
@@ -100,15 +111,38 @@
       </div>
 
       <script>
+        async function SearchFont() {
+          let input = document.getElementById("FontSearch").value;
+
+          // Send input to backend
+          const response = await fetch("/searchFont", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              font: input,
+            }),
+          });
+
+          // Receive response from backend
+          const data = await response.json();
+          console.log("Backend response:", data);
+          /* Variable to store user iput from search bar*/
+          console.log(input);
+
+          //Store the response in web
+          sessionStorage.setItem("fontData", JSON.stringify(data));
+          window.location.href = "/About.html";
+        }
         let textCount = 4;
 
         console.log(sessionStorage);
 
         let fontData = JSON.parse(sessionStorage.getItem("fontData"));
         console.log("Font data:", fontData);
-
+        let fontFamilyType = fontData.Family;
         if (fontData && fontData.found) {
-          let fontFamilyType = fontData.Family;
           let fontCategory = fontData.Category;
           let fontVariants = fontData.Variants;
           let fontTags = fontData.Tags;
@@ -118,6 +152,7 @@
           categoryContainer.textContent = fontCategory;
 
           let fontTitle = document.querySelector(".InspoCard h2");
+          let mainTitle = document.querySelector(".Title");
           let fontContent = document.querySelector(".InspoCard");
           let definitionContent = document.querySelector(
             ".DefinitionContainer",
@@ -140,6 +175,7 @@
           fontTitle.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           fontContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           definitionContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
+          mainTitle.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
 
           let splitVariants = [];
 
@@ -250,6 +286,11 @@
         // );
 
         // log(`"color" = '${elementStyle.getPropertyValue("color")}'`);
+        function decodeImage() {
+          let imageString = "";
+          let decodedImage = atob(imageString);
+          console.log(decodedImage);
+        }
       </script>
     </div>
 
@@ -270,4 +311,3 @@
     </script>
   </body>
 </html>
-```
