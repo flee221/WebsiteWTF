@@ -39,10 +39,11 @@
 
     <div class="MAIN">
       <div class="Information">
+        <!-- Page Title -->
         <div class="TitleContainer">
           <h1>WHAT THE FONT?</h1>
         </div>
-
+        <!-- Search Bar -->
         <div class="SearchBar">
           <div class="SearchInputShadow">
             <input
@@ -51,9 +52,10 @@
               placeholder="Enter a font name..."
             />
           </div>
-
+          <!-- search button - with function as event -->
           <button onclick="SearchFont()">SEARCH</button>
         </div>
+        <!-- tagline -->
         <div class="InfoContainer">
           <div class="TapeInformation">
             <p>Because comic sans is never the answer</p>
@@ -61,7 +63,7 @@
         </div>
       </div>
     </div>
-
+    <!-- Footer -->
     <div class="BOTTOMPATTERN">
       <a href="Inspo.html">See Inspo..</a>
     </div>
@@ -78,7 +80,7 @@
       document.getElementsByClassName(
         "BOTTOMPATTERN",
       )[0].style.backgroundColor = array[0];
-
+      //Applying colouring in event of incorrect background image + font style loading
       const builtInFonts = [
         "Arial",
         "Georgia",
@@ -124,13 +126,11 @@
 
         // Receive response from backend
         const data = await response.json();
-        console.log("Backend response:", data);
-        /* Variable to store user iput from search bar*/
-        console.log(input);
+        // Variable to store user iput from search bar
 
         //Store the response in web
         sessionStorage.setItem("fontData", JSON.stringify(data));
-        window.location.href = "/About.html";
+        window.location.href = "/fonts.html";
       }
     </script>
   </body>

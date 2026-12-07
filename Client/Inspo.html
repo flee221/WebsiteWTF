@@ -48,19 +48,21 @@
 
     <script>
       loadImages();
+      //function to receive all fonts and formatted data from csv
       async function loadImages() {
         const response = await fetch("/getImages");
         const fontImages = await response.json();
-        console.log(fontImages);
         const gallery = document.querySelector(".Gallery");
         fontImages.forEach((fontImage) => {
-          console.log(fontImage);
           const image = document.createElement("img");
           image.src = "data:image/png;base64," + fontImage.Base64;
           image.alt = fontImage.Family;
+
+          //direct users to fonts.html page when image is clicked
           image.addEventListener("click", () => {
             sessionStorage.setItem("fontData", JSON.stringify(fontImage));
-            window.location.href = "/About.html";
+            //store data for use by fonts.html
+            window.location.href = "/fonts.html";
           });
           gallery.appendChild(image);
         });
@@ -71,6 +73,7 @@
       document.getElementsByClassName(
         "BOTTOMPATTERN",
       )[0].style.backgroundColor = array[0];
+      //Applying colouring in event of incorrect background image loading
     </script>
   </body>
 </html>

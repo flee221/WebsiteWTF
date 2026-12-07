@@ -45,7 +45,7 @@ let fonts = [];
     "utf8",
   );
   //RAW CSV WRITING
-  console.log("File content:", data);
+  //console.log("File content:", data);
   let table = data.split("\n");
   //split by row
   dataHeaders = table[0].trim().split(",");
@@ -61,15 +61,15 @@ let fonts = [];
     }
   }
   //PARSED CSV WRITING
-  console.log(dataHeaders);
-  console.log(fonts);
+  //console.log(dataHeaders);
+  //console.log(fonts);
 }
 
 app.post("/searchFont", (req, res) => {
   // Extract the variable sent from frontend
   const fontName = req.body.font.toLowerCase().trim();
   //BACKEND CONSOLE
-  console.log("Font received:", fontName);
+  //console.log("Font received:", fontName);
 
   //Search through array from CSV
   let fontSearch = fonts.find((row) => {
@@ -77,7 +77,6 @@ app.post("/searchFont", (req, res) => {
   });
 
   if (fontSearch) {
-    console.log("Font found:", fontSearch);
     // Send a response back to frontend
     //format for sending to frontend
     res.json({
@@ -91,7 +90,6 @@ app.post("/searchFont", (req, res) => {
       Base64: fontSearch[6],
     });
   } else {
-    console.log("Font not found");
     // Send a response back to frontend even if font isnt found
     res.json({
       found: false,
@@ -113,7 +111,7 @@ app.get("/getImages", (req, res) => {
       Base64: font[6],
     };
   });
-
+  //Return every bit of information stored
   res.json(galleryFonts);
 });
 app.post("/api/fonts", async (req, res) => {
@@ -161,7 +159,7 @@ app.post("/api/fonts", async (req, res) => {
     const csvData = [headers, ...rows];
     //combine two data sources
 
-    //using developer modzilla to determine how to correctly parse the API data
+    //using developer modzilla + coding train to determine how to correctly parse the API data
     //into the format ready for CSV
     const csvToWrite = csvData
       .map((row) =>
@@ -175,7 +173,6 @@ app.post("/api/fonts", async (req, res) => {
     //map iterates through each font and creates a new array with the desired information
     await fs.promises.writeFile(csvPath, csvToWrite, "utf8");
 
-    console.log(csvToWrite);
     res.json({
       success: true,
       totalFontsAvailable: data.items.length,
@@ -197,8 +194,3 @@ app.post("/api/fonts", async (req, res) => {
 app.listen(port, host, () => {
   console.log(`server is running at http://localhost:${port}`);
 });
-
-//create link element
-//
-
-// body.fontFamily = "Tangerine";

@@ -81,6 +81,7 @@
           <a href="#">LINK TO FONT</a>
           <!-- Link -->
 
+          <!-- Font chartecteristic definitions + display -->
           <div class="DefinitionContainer">
             <div class="Definition">
               <div class="TextBox">Font Variants</div>
@@ -117,20 +118,15 @@
 
           // Receive response from backend
           const data = await response.json();
-          console.log("Backend response:", data);
-          /* Variable to store user iput from search bar*/
-          console.log(input);
+          // Variable to store user iput from search bar
 
           //Store the response in web
           sessionStorage.setItem("fontData", JSON.stringify(data));
-          window.location.href = "/About.html";
+          window.location.href = "/fonts.html";
         }
-        let textCount = 4;
-
-        console.log(sessionStorage);
 
         let fontData = JSON.parse(sessionStorage.getItem("fontData"));
-        console.log("Font data:", fontData);
+
         let fontFamilyType = fontData.Family;
         if (fontData && fontData.found) {
           let fontCategory = fontData.Category;
@@ -139,6 +135,8 @@
           let cssLink = fontData.Link;
           let fontDescription = fontData.Description;
           let fontImage = fontData.Base64;
+          //place data values into local variables
+
           let categoryContainer = document.querySelector(".TextBox3");
           categoryContainer.textContent = fontCategory;
 
@@ -147,37 +145,41 @@
           let mainTitle = document.querySelector(".Title");
           let fontContent = document.querySelector(".InspoCard");
           let imageString = document.getElementById("ExampleImage");
-
-          imageString.src = "data:image/png;base64," + fontImage;
           let definitionContent = document.querySelector(
             ".DefinitionContainer",
           );
-          console.log(fontTitle);
-          console.log(fontFamilyType);
+          //select html elements
+
+          imageString.src = "data:image/png;base64," + fontImage;
+          //define src of html element to correct URL
+
           let fontLink = document.createElement("link");
           fontLink.rel = "stylesheet";
           fontLink.href = cssLink;
+          //Create font style
 
           fontTitle.textContent =
             fontFamilyType + " // " + fontFamilyType.toUpperCase();
 
-          console.log(cssLink);
+          //define Title
 
           document.head.appendChild(fontLink);
+          //assign font style to document
           descriptionp.textContent = fontDescription;
           descriptionp.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           fontTitle.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           fontContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           definitionContent.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
           mainTitle.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
+          //apply font to styling
 
           let splitVariants = [];
 
           splitVariants = fontVariants.trim().split(";");
-
-          //console.log(splitVariants);
+          //use .split to capture each variant and place in array
 
           for (variant of splitVariants) {
+            //cycle through FOR each variant and display in correct form
             let smallText = document.querySelector(".SmallText");
             let newBox = document.createElement("div");
 
@@ -185,11 +187,12 @@
             newBox.textContent = variant;
 
             smallText.appendChild(newBox);
-
+            //create, define and append html element
             let match = variant.trim().match(/^(\d+)(.*)$/);
-
+            //use match to determine digits or strings in variant
             if (match) {
               if (match[1] && match[2]) {
+                //digits + string; include font variant and weight
                 newBox.style.fontWeight = match[1];
 
                 let variantLink = cssLink + ":" + match[2].trim();
@@ -202,11 +205,13 @@
 
                 newBox.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
                 newBox.style.fontStyle = match[2].trim();
+                //apply font weight
               }
 
               if (match[1]) {
+                //only digits
                 newBox.style.fontWeight = match[1];
-
+                //apply only weight
                 let variantLink = cssLink + ":" + variant.trim();
 
                 let fontVariantLink = document.createElement("link");
@@ -217,8 +222,10 @@
 
                 newBox.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
                 newBox.style.fontStyle = variant;
+                //display as default font
               }
             } else {
+              //only string
               let variantLink = cssLink + ":" + variant.trim();
 
               let fontVariantLink = document.createElement("link");
@@ -229,6 +236,7 @@
 
               newBox.style.fontFamily = `"${fontFamilyType}", "${fontCategory}"`;
               newBox.style.fontStyle = variant;
+              //apply only font style
             }
           }
 
@@ -236,8 +244,8 @@
             .split(" ")
             .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
             .join(" ");
-
-          console.log(fontCapitalised);
+          //slice + join to deal with spaces (is more than one word)
+          //capitalise first letter of each word in font family, ready for link to font
 
           let googleFontLink = document.querySelector(".InspoCard a");
 
@@ -245,41 +253,33 @@
             "https://fonts.google.com/specimen/" + fontCapitalised;
 
           googleFontLink.textContent = "LINK TO FONT";
-
+          //Create link to font + give link text.
           let fontTag = fontTags.split("/").pop();
-
+          //remove word and /, keeping only last word
+          //pop removes the word, split sections everything up to and including "/"
           let smallText2 = document.querySelector(".SmallText2");
 
           let newBoxTag = document.createElement("div");
           newBoxTag.classList.add("TextBox2");
           newBoxTag.textContent = fontTag;
-
+          //Place tag into html element
           smallText2.appendChild(newBoxTag);
-
-          console.log(fontTag);
         } else {
           fontFamilyType = "Courier";
+          //in the event of any error loading font data load as courier
         }
 
         let inspoCard = document.getElementsByClassName("InspoCard");
-        console.log(inspoCard[0]);
 
         let inspoCardStyle = inspoCard[0].style;
         inspoCardStyle.fontFamily = fontFamilyType;
 
-        console.log(inspoCardStyle);
-
         let titleNav = document.getElementsByClassName("Title");
-        console.log(titleNav[0]);
 
         let titleStyle = titleNav[0].style;
         titleStyle.fontFamily = fontFamilyType;
 
-        // console.log(
-        //   `"font" = '${inspoCard.style.getPropertyValue("font-family")}'`,
-        // );
-
-        // log(`"color" = '${elementStyle.getPropertyValue("color")}'`);
+        //Change navigation title to font style as well
       </script>
     </div>
 
@@ -297,6 +297,7 @@
         array[0];
 
       document.getElementsByClassName("HEADER")[0].style.Color = array[1];
+      //Applying colouring in event of incorrect background image loading
     </script>
   </body>
 </html>
