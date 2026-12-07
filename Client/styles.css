@@ -51,6 +51,9 @@ a {
 .LOGOIMAGE {
   width: 70px;
 }
+.fontImage {
+  width: 90%;
+}
 p {
   padding: 20px;
   display: inline;
@@ -285,7 +288,13 @@ a:active {
   width: 100%;
   height: 250px;
   object-fit: cover;
-  box-shadow: 5px 5px 3px #a7a7a7;
+  filter: drop-shadow(4px 2px 3px rgba(94, 94, 94, 0.5));
+}
+.Gallery > img:hover {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  cursor: pointer;
 }
 
 /* MAIN LAYOUT */
@@ -395,6 +404,7 @@ a:active {
 
 .Category {
   width: 30%;
+  margin-top: 140px;
 }
 
 /* RIGHT INFORMATION CARD */
@@ -444,6 +454,7 @@ a:active {
   font-size: 20px;
   font-weight: bold;
   text-decoration: underline;
+  margin-top: 20px;
 }
 
 .InspoCard a:hover {

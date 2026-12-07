@@ -73,7 +73,7 @@ app.post("/searchFont", (req, res) => {
 
   //Search through array from CSV
   let fontSearch = fonts.find((row) => {
-    return row[0].toLowerCase() === fontName;
+    return row[0].trim().toLowerCase() === fontName;
   });
 
   if (fontSearch) {
@@ -88,6 +88,7 @@ app.post("/searchFont", (req, res) => {
       Tags: fontSearch[3],
       Link: fontSearch[4],
       Description: fontSearch[5],
+      Base64: fontSearch[6],
     });
   } else {
     console.log("Font not found");
@@ -99,6 +100,22 @@ app.post("/searchFont", (req, res) => {
   }
 });
 
+app.get("/getImages", (req, res) => {
+  const galleryFonts = fonts.map((font) => {
+    return {
+      found: true,
+      Family: font[0],
+      Category: font[1],
+      Variants: font[2],
+      Tags: font[3],
+      Link: font[4],
+      Description: font[5],
+      Base64: font[6],
+    };
+  });
+
+  res.json(galleryFonts);
+});
 app.post("/api/fonts", async (req, res) => {
   try {
     const apiKey = process.env.API_KEY;

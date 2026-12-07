@@ -31,8 +31,6 @@
         <p>|</p>
         <li><a href="/home.html">Home</a></li>
         <p>|</p>
-        <li><a href="/About.html">Example</a></li>
-        <p>|</p>
         <li><a href="/Inspo.html">Inspo</a></li>
         <p>|</p>
       </ul>
@@ -56,7 +54,7 @@
         <!-- LEFT SIDE -->
         <div class="InspoImages">
           <div class="MainImage">
-            <img class="LOGOIMAGE" src="data:image/png;base64," />
+            <img id="ExampleImage" class="fontImage" />
           </div>
           <!-- Example image displayed -->
 
@@ -140,7 +138,7 @@
           let fontTags = fontData.Tags;
           let cssLink = fontData.Link;
           let fontDescription = fontData.Description;
-
+          let fontImage = fontData.Base64;
           let categoryContainer = document.querySelector(".TextBox3");
           categoryContainer.textContent = fontCategory;
 
@@ -148,13 +146,14 @@
           let descriptionp = document.querySelector(".InspoCard p");
           let mainTitle = document.querySelector(".Title");
           let fontContent = document.querySelector(".InspoCard");
+          let imageString = document.getElementById("ExampleImage");
+
+          imageString.src = "data:image/png;base64," + fontImage;
           let definitionContent = document.querySelector(
             ".DefinitionContainer",
           );
-
           console.log(fontTitle);
           console.log(fontFamilyType);
-
           let fontLink = document.createElement("link");
           fontLink.rel = "stylesheet";
           fontLink.href = cssLink;
@@ -281,11 +280,6 @@
         // );
 
         // log(`"color" = '${elementStyle.getPropertyValue("color")}'`);
-        function decodeImage() {
-          let imageString = "";
-          let decodedImage = atob(imageString);
-          console.log(decodedImage);
-        }
       </script>
     </div>
 

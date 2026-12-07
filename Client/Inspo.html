@@ -33,8 +33,6 @@
         <p>|</p>
         <li><a href="/home.html">Home</a></li>
         <p>|</p>
-        <li><a href="/About.html">Example</a></li>
-        <p>|</p>
         <li><a href="/Inspo.html">Inspo</a></li>
         <p>|</p>
       </ul>
@@ -42,13 +40,6 @@
 
     <div class="Gallery">
       <!-- FLEXIBLE GRID FOR INSPO IMAGES -->
-      <img src="/images/Stock.jpg" />
-      <img src="/images/Stock.jpg" />
-      <img src="/images/Stock.jpg" />
-      <img src="/images/Stock.jpg" />
-      <img src="/images/Stock.jpg" />
-      <img src="/images/Stock.jpg" />
-      <img src="/images/Stock.jpg" />
     </div>
 
     <div class="BOTTOMPATTERN">
@@ -56,13 +47,27 @@
     </div>
 
     <script>
+      loadImages();
+      async function loadImages() {
+        const response = await fetch("/getImages");
+        const fontImages = await response.json();
+        console.log(fontImages);
+        const gallery = document.querySelector(".Gallery");
+        fontImages.forEach((fontImage) => {
+          console.log(fontImage);
+          const image = document.createElement("img");
+          image.src = "data:image/png;base64," + fontImage.Base64;
+          image.alt = fontImage.Family;
+          image.addEventListener("click", () => {
+            sessionStorage.setItem("fontData", JSON.stringify(fontImage));
+            window.location.href = "/About.html";
+          });
+          gallery.appendChild(image);
+        });
+      }
+
       let array = ["#dbdbd7", "#CECIA8"];
 
-      document.getElementsByClassName("HEADER2")[0].style.backgroundColor =
-        array[0];
-      document.getElementsByClassName("HEADER2")[0].style.Color = array[1];
-      document.getElementsByClassName("Gallery")[0].style.backgroundColor =
-        array[0];
       document.getElementsByClassName(
         "BOTTOMPATTERN",
       )[0].style.backgroundColor = array[0];
