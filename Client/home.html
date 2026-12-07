@@ -129,8 +129,13 @@
         // Variable to store user iput from search bar
 
         //Store the response in web
-        sessionStorage.setItem("fontData", JSON.stringify(data));
-        window.location.href = "/fonts.html";
+        if (data.found) {
+          sessionStorage.setItem("fontData", JSON.stringify(data));
+          window.location.href = "/fonts.html";
+        } else {
+          let informationp = document.querySelector(".TapeInformation p");
+          informationp.textContent = "Font not Found - Try another";
+        }
       }
     </script>
   </body>

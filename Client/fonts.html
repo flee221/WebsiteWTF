@@ -50,6 +50,7 @@
 
             <button onclick="SearchFont()">SEARCH</button>
           </div>
+          <p></p>
         </div>
         <!-- LEFT SIDE -->
         <div class="InspoImages">
@@ -121,8 +122,13 @@
           // Variable to store user iput from search bar
 
           //Store the response in web
-          sessionStorage.setItem("fontData", JSON.stringify(data));
-          window.location.href = "/fonts.html";
+          if (data.found) {
+            sessionStorage.setItem("fontData", JSON.stringify(data));
+            window.location.href = "/fonts.html";
+          } else {
+            let informationp = document.querySelector(".fontSearchContainer p");
+            informationp.textContent = "Font not Found - Try another";
+          }
         }
 
         let fontData = JSON.parse(sessionStorage.getItem("fontData"));
